@@ -1,0 +1,6 @@
+[project]
+name = "sbox-sat-search"
+version = "0.1.0"
+description = "SAT-based search for single-cycle masked S-box implementations"
+requires-python = ">=3.11"
+dependencies = ["fire", "python-sat"]

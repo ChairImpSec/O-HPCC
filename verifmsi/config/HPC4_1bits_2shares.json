@@ -1,0 +1,25 @@
+{
+  "netlist": "netlists/HPC4_1bits_2shares.json",
+  "top_module": "HPC4",
+  "inputs": {
+    "clk": "public",
+    "reset": "public",
+    "io_randomR": "random",
+    "io_randomP": "random",
+    "io_a_0": "0_0",
+    "io_a_1": "0_1",
+    "io_b_0": "1_0",
+    "io_b_1": "1_1"
+  },
+  "outputs": {
+    "io_z_0": "3_0",
+    "io_z_1": "3_1"
+  },
+  "security": [
+    {
+      "property": "opini",
+      "order": 1,
+      "glitches": true
+    }
+  ]
+}

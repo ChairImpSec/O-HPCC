@@ -1,0 +1,36 @@
+# set up designware and standard library
+set synthetic_library  [list standard.sldb dw_foundation.sldb ];
+
+# override nangate_path
+if { [info exists ::env(DC_ROOT_PATH)] } {
+	set DC_ROOT_PATH $env(DC_ROOT_PATH)
+} else {
+	puts stderr "Warning: DC_ROOT_PATH env var is not set, searching for libs at /eda/synopsys"
+    set DC_ROOT_PATH /eda/synopsys
+}
+
+# set up nang45
+puts "Setting paths for Nangate 45nm CMOS standard cells"
+set std_cell_path $DC_ROOT_PATH/nangate_45nm/nangate_45nm/
+set target_library "$DC_ROOT_PATH/nangate_45nm/NangateopenCellLibrary_fast.db \
+            $DC_ROOT_PATH/nangate_45nm/NangateopenCellLibrary_typical.db \
+            $DC_ROOT_PATH/nangate_45nm/NangateopenCellLibrary_slow.db"
+set link_library [concat $target_library $synthetic_library]
+
+# concat all search path together
+set search_path [concat $search_path $std_cell_path ]
+
+# if no wire load available from placement
+set auto_wire_load_selection "true" ;
+
+# set directory for ALIB information of libraries
+set alib_library_analysis_path "$DC_ROOT_PATH/ALIB";
+
+# verilog out rules
+set verilogout_no_tri  "true"
+set verilogout_single_bit "false"
+set verilogout_higher_designs_first "false"
+set verilogout_show_unconnected_pins "true"
+
+# define working directory
+define_design_lib WORK -path .

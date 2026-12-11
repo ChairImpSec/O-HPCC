@@ -1,0 +1,26 @@
+{
+  "netlist": "netlists/HPCC_OPini_1bits_2shares_1z.json",
+  "top_module": "HPCC",
+  "inputs": {
+    "clk": "public",
+    "reset": "public",
+    "io_random": "random",
+    "io_a_0_0": "0_0",
+    "io_a_0_1": "0_1",
+    "io_b_0": "1_0",
+    "io_b_1": "1_1",
+    "io_c_0": "2_0",
+    "io_c_1": "2_1"
+  },
+  "outputs": {
+    "io_z_0_0": "3_0",
+    "io_z_0_1": "3_1"
+  },
+  "security": [
+    {
+      "property": "opini",
+      "order": 1,
+      "glitches": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+/build/
+.vscode
+/netlists/
+/result
+/result.pi/
+/.pi/
